@@ -19,15 +19,28 @@ This creates a photomosaic and saves it as either a single image or a zoomable i
 The reference image will be loaded and resized to the mosaicTileWidth*numHorizontal. If a directory is passed in instead of a single image then every image in that directory will be used to generate a mosaic.
 
 ## Loading input images for mosaic tiles
-Every image in the image in the directory will be shrunk and the pixel data and metadata will be saved. Any image that is too small to be shrunk to mosaicTileWidth or imageTileWidth width will be skipped over.
+![](http://nathanbain.com/wikiImages/tn_input.jpg)  
+
+Every image in the image in the directory will be shrunk and the pixel data and metadata will be saved. Any image that is too small to be shrunk to mosaicTileWidth or imageTileWidth width will be skipped over.  
+  
 #### Spin
-If the spin setting is set then each input image will be rotated and processed four times
+![](http://nathanbain.com/wikiImages/r0.jpg)
+![](http://nathanbain.com/wikiImages/r1.jpg)
+![](http://nathanbain.com/wikiImages/r2.jpg)
+![](http://nathanbain.com/wikiImages/r3.jpg)  
+If the spin setting is set then each input image will be rotated and processed four times.  
+  
 #### Crop Styles
 After being shrunk the image will be cropped to the specified size. There are four crop styles:  
-&nbsp;&nbsp;&nbsp;&nbsp;0. (default) Center: crops the center square of each input image     
-&nbsp;&nbsp;&nbsp;&nbsp;1. Entropy: crops a square based on how busy it is     
-&nbsp;&nbsp;&nbsp;&nbsp;2. Attention: uses vipsinteresting attention functionality to crop a square likely to draw human attention     
-&nbsp;&nbsp;&nbsp;&nbsp;3. All: Crops every possible square from an image 
-#### Flip
-After everything else is done the image can also be flipped horizontally and saved as well if the flip setting is set
+  
+| CropStyle | Description | Cropped Image |
+| --- | --- | --- |
+| 0 | (default) Center: crops the center square of each input image | ![](http://nathanbain.com/wikiImages/0.jpg) |
+| 1 | Entropy: crops a square based on how busy it is | ![](http://nathanbain.com/wikiImages/1.jpg) |
+| 2 | Attention: uses vipsinteresting attention functionality to crop a square likely to draw human attention | ![](http://nathanbain.com/wikiImages/2.jpg) |
+| 3 | All: Crops every possible square from an image | ![](http://nathanbain.com/wikiImages/3_0.jpg)![](http://nathanbain.com/wikiImages/3_1.jpg)![](http://nathanbain.com/wikiImages/3_2.jpg)![](http://nathanbain.com/wikiImages/3_3.jpg) |  
 
+#### Flip
+![](http://nathanbain.com/wikiImages/f0.jpg)
+![](http://nathanbain.com/wikiImages/f1.jpg)  
+After everything else is done the image can also be flipped horizontally for twice as many images
