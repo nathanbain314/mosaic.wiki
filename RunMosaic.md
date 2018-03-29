@@ -38,7 +38,7 @@ After being shrunk the image will be cropped to the specified size. There are fo
 | 0 | (default) Center: crops the center square of each input image | ![](http://nathanbain.com/wikiImages/0.jpg) |
 | 1 | Entropy: crops a square based on how busy it is | ![](http://nathanbain.com/wikiImages/1.jpg) |
 | 2 | Attention: uses vipsinteresting attention functionality to crop a square likely to draw human attention | ![](http://nathanbain.com/wikiImages/2.jpg) |
-| 3 | All: Crops every possible square from an image | ![](http://nathanbain.com/wikiImages/3_0.jpg)![](http://nathanbain.com/wikiImages/3_1.jpg)![](http://nathanbain.com/wikiImages/3_2.jpg)![](http://nathanbain.com/wikiImages/3_3.jpg) |  
+| 3 | All: Crops every possible square from an image | ![](http://nathanbain.com/wikiImages/3.jpg) |  
 
 #### Flip
 ![](http://nathanbain.com/wikiImages/f0.jpg)
