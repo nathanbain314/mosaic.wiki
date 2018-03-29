@@ -23,14 +23,14 @@ The reference image will be loaded and resized to the mosaicTileWidth*numHorizon
 
 Every image in the image in the directory will be shrunk and the pixel data and metadata will be saved. Any image that is too small to be shrunk to mosaicTileWidth or imageTileWidth width will be skipped over.  
   
-#### Spin
+#### --spin
 ![](http://nathanbain.com/wikiImages/r0.jpg)
 ![](http://nathanbain.com/wikiImages/r1.jpg)
 ![](http://nathanbain.com/wikiImages/r2.jpg)
 ![](http://nathanbain.com/wikiImages/r3.jpg)  
 If the spin setting is set then each input image will be rotated and processed four times.  
   
-#### Crop Styles
+#### --cropStyle
 After being shrunk the image will be cropped to the specified size. There are four crop styles:  
   
 | CropStyle | Description | Cropped Image |
@@ -40,7 +40,15 @@ After being shrunk the image will be cropped to the specified size. There are fo
 | 2 | Attention: uses vipsinteresting attention functionality to crop a square likely to draw human attention | ![](http://nathanbain.com/wikiImages/2.jpg) |
 | 3 | All: Crops every possible square from an image | ![](http://nathanbain.com/wikiImages/3.jpg) |  
 
-#### Flip
+#### --flip
 ![](http://nathanbain.com/wikiImages/f0.jpg)
 ![](http://nathanbain.com/wikiImages/f1.jpg)  
 After everything else is done the image can also be flipped horizontally for twice as many images
+
+## Building the mosaic
+#### --numHorizontal
+![](http://nathanbain.com/wikiImages/numTiles.png)  
+This sets the number of tiles spanning horizontally across the image. The number of tiles vertically will be set proportional to the dimensions of the reference image. Usually, the more tiles across the better the image will look, but output might look more impressive with fewer tiles.  
+
+#### --mosaicTileWidth and --mosaicTileHeight
+MosaicTileWidth will default to width/numHorizontal and mosaicTileHeight will default to mosaicTileWidth, so the default tile shape will be a square. A larger tile will better match the smaller nuances of the reference image, but a smaller tile will better match the average color of the image.
