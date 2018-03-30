@@ -53,11 +53,10 @@ The processed image information can be saved or loaded from a data file. This al
 
 ## Building the mosaic
 #### -n, --numHorizontal _int_
-![](http://nathanbain.com/wikiImages/numTiles.png)  
 This sets the number of tiles spanning horizontally across the image. The number of tiles vertically will be set proportional to the dimensions of the reference image. Usually, the more tiles across the better the image will look, but output might look more impressive with fewer tiles.  
 
 #### -m, --mosaicTileWidth _int_ and -l, --mosaicTileHeight _int_
-| mosaicTileWidth = 1 | mosaicTileWidth =8 |   
+| mosaicTileWidth = 1 | mosaicTileWidth = 8 |   
 | --- | --- |
 | ![](http://nathanbain.com/wikiImages/tile2.png) | ![](http://nathanbain.com/wikiImages/tile1.png) |
 | ![](http://nathanbain.com/wikiImages/circle1.png) | ![](http://nathanbain.com/wikiImages/circle2.png) |  
@@ -65,6 +64,10 @@ This sets the number of tiles spanning horizontally across the image. The number
 mosaicTileWidth will default to width/numHorizontal and mosaicTileHeight will default to mosaicTileWidth, so the default tile shape will be a square. A larger tile will better match the smaller nuances of the reference image, but a smaller tile will better match the average color of the image. Different sets of input images will work better with different tile sizes. Square tiles work well for most images, but non-square tiles can be preferable too. A directory of 1080p frames ripped from a video might be better with mosaicTileWidth=16 and mosaicTileHeight=9 for the 16:9 ratio, while a directory of portraits might look better with a 2:3 ratio.
 
 #### -t, --trueColor
+| Euclidean | de00 |   
+| --- | --- |
+| ![](http://nathanbain.com/wikiImages/tile1.png) | ![](http://nathanbain.com/wikiImages/trueColor.png) | 
+ 
 By default the program uses [sum of squares](https://en.wikipedia.org/wiki/Color_difference#Euclidean) algorithm to compute the color difference between points. This is fast both because of the computationally simple algorithm and because it can make use [nanoflann](https://jlblancoc.github.io/nanoflann/) to use a fast kdtree. The Euclidean distance also usually better matches the shapes within the image. However, it does not match the color as well, and for some images it would look better to use the [de00](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) algorithm for color difference.
 
 #### -r, --repeat _int_
