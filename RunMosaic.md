@@ -53,6 +53,8 @@ The processed image information can be saved or loaded from a data file. This al
 
 ## Building the mosaic
 #### -n, --numHorizontal _int_
+![](http://nathanbain.com/wikiImages/numTiles.png?)  
+
 This sets the number of tiles spanning horizontally across the image. The number of tiles vertically will be set proportional to the dimensions of the reference image. Usually, the more tiles across the better the image will look, but output might look more impressive with fewer tiles.  
 
 #### -m, --mosaicTileWidth _int_ and -l, --mosaicTileHeight _int_
