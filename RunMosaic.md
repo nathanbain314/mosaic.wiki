@@ -55,7 +55,7 @@ The processed image information can be saved or loaded from a data file. This al
 #### -n, --numHorizontal _int_
 ![](http://nathanbain.com/wikiImages/numTiles.png?)  
 
-This sets the number of tiles spanning horizontally across the image. The number of tiles vertically will be set proportional to the dimensions of the reference image. Usually, the more tiles across the better the image will look, but output might look more impressive with fewer tiles.  
+This sets the number of tiles spanning horizontally across the image. The number of tiles vertically will be set proportional to the dimensions of the reference image. Usually, the more tiles across the better the image will look, but the output might look more impressive with fewer tiles.  
 
 #### -m, --mosaicTileWidth _int_ and -l, --mosaicTileHeight _int_
 | mosaicTileWidth = 1 | mosaicTileWidth = 8 |   
@@ -70,7 +70,7 @@ mosaicTileWidth will default to width/numHorizontal and mosaicTileHeight will de
 | --- | --- |
 | ![](http://nathanbain.com/wikiImages/tile1.png) | ![](http://nathanbain.com/wikiImages/trueColor.png) | 
  
-By default the program uses [sum of squares](https://en.wikipedia.org/wiki/Color_difference#Euclidean) algorithm to compute the color difference between points. This is fast both because of the computationally simple algorithm and because it can make use [nanoflann](https://jlblancoc.github.io/nanoflann/) to use a fast kdtree. The Euclidean distance also usually better matches the shapes within the image. However, it does not match the color as well, and for some images it would look better to use the [de00](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) algorithm for color difference.
+By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/Color_difference#Euclidean) algorithm to compute the color difference between points. This is fast both because of the computationally simple algorithm and because it can make use of [nanoflann](https://jlblancoc.github.io/nanoflann/) for a fast kdtree. The Euclidean distance is usually better at matching the shapes within the tile, but worse at matching the actual colors in the tiles, and for some images it would look better to use the [de00](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) algorithm for color difference.
 
 #### -r, --repeat _int_
 Closest distance to repeat input image in mosaic. The program will use the best image for each tile repeating as often as it needs to. Forcing it to use 
