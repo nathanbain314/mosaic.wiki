@@ -51,4 +51,9 @@ After everything else is done the image can also be flipped horizontally for twi
 This sets the number of tiles spanning horizontally across the image. The number of tiles vertically will be set proportional to the dimensions of the reference image. Usually, the more tiles across the better the image will look, but output might look more impressive with fewer tiles.  
 
 #### --mosaicTileWidth and --mosaicTileHeight
-MosaicTileWidth will default to width/numHorizontal and mosaicTileHeight will default to mosaicTileWidth, so the default tile shape will be a square. A larger tile will better match the smaller nuances of the reference image, but a smaller tile will better match the average color of the image.
+| mosaicTileWidth = 1 | mosaicTileWidth =8 |   
+| --- | --- |
+| ![](http://nathanbain.com/wikiImages/tile2.png) | ![](http://nathanbain.com/wikiImages/tile1.png) |
+| ![](http://nathanbain.com/wikiImages/circle1.png) | ![](http://nathanbain.com/wikiImages/circle2.png) |  
+
+mosaicTileWidth will default to width/numHorizontal and mosaicTileHeight will default to mosaicTileWidth, so the default tile shape will be a square. A larger tile will better match the smaller nuances of the reference image, but a smaller tile will better match the average color of the image. Different sets of input images will work better with different tile sizes. Square tiles work well for most images, but non-square tiles can be preferable too. A directory of 1080p frames ripped from a video might be better with mosaicTileWidth=16 and mosaicTileHeight=9 for the 16:9 ratio, while a directory of portraits might look better with a 2:3 ratio.
