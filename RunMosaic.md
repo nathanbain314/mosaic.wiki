@@ -19,13 +19,14 @@ This creates a photomosaic and saves it as either a single image or a zoomable i
 The reference image will be loaded and resized to the mosaicTileWidth*numHorizontal. If a directory is passed in instead of a single image then every image in that directory will be used to generate a mosaic. The input images will only be loaded and processed once instead for each image in order to save time.
 
 #### -p, --picture _filename or directoryname_
-Most image formats are supported through libvips. 
+Most image formats are supported through libvips. 1,2, and 4 band images will be converted to 3 band RGB images.  
 
 ## Loading input images for mosaic tiles
-![](http://nathanbain.com/wikiImages/tn_input.jpg)  
-
 Every image in the image in the directory will be shrunk and the pixel data and metadata will be saved. Any image that is too small to be shrunk to mosaicTileWidth or imageTileWidth width will be skipped over.  
   
+#### -d, --directory _directoryname_
+Every image in the directory that is large enough will be processed for use in the mosaic. 1,2, and 4 band images will be converted to 3 band RGB images. This option can be used multiple times to use multiple directories.  
+
 #### -s, --spin
 ![](http://nathanbain.com/wikiImages/r0.jpg)
 ![](http://nathanbain.com/wikiImages/r1.jpg)
