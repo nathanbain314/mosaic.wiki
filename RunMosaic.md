@@ -42,7 +42,7 @@ After being shrunk the image will be cropped to the specified size. There are fo
 | 0 | (default) Center: crops the center square of each input image | ![](http://nathanbain.com/wikiImages/0.jpg) |
 | 1 | Entropy: crops a square based on how busy it is | ![](http://nathanbain.com/wikiImages/1.jpg) |
 | 2 | Attention: uses vipsinteresting attention functionality to crop a square likely to draw human attention | ![](http://nathanbain.com/wikiImages/2.jpg) |
-| 3 | All: Crops every possible square from an image | ![](http://nathanbain.com/wikiImages/3.jpg) |  
+| 3 | All: Crops every possible square from an image. This only crops in relation to the mosaic tile dimensions. If an image is 1000x500 pixels, and the mosaic tiles are 4x4, then the image will be shrunk to 8x4, and 5 crops will be created ( x: 0-3, 1-4, 2-5, 3-6, 4-7 with y: 0-3 ) | ![](http://nathanbain.com/wikiImages/3.jpg) |  
 
 #### -f, --flip
 ![](http://nathanbain.com/wikiImages/f0.jpg)
