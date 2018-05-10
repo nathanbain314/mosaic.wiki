@@ -27,6 +27,9 @@ This sets the minimum edge length of an image to be used in the collage. If the 
 #### --max _int_
 This sets the maximum edge length of an image to be used in the collage. If the width or height of an input image is greater than this value then it will be shrunk to the max size. This can be beneficial to use if large images are cluttering the collage or if the collage is taking too long to generate, since larger images take longer to process. By default there is no maximum size.
 
+#### --file _filename_
+The processed image information can be saved or loaded from a data file. This allows more collages to be created with the same data without the lengthy task of loading and processing every image. If an existing file is loaded then it will use the same images, imageScale, and renderScale even if new values are set.
+
 ## Building the collage
 When building the collage, a random point will be chosen. If this point is not completely opaque, then every input image will be rotated and compared against the reference image, and whichever image and rotation best matches will be used. Subsequent images will be rendered underneath earlier images, and be visible through transparent images.
 
