@@ -22,7 +22,7 @@ The reference image will be loaded and resized to the mosaicTileWidth*numHorizon
 Most image formats are supported through libvips. 1,2, and 4 band images will be converted to 3 band RGB images.  
 
 ## Loading input images for mosaic tiles
-Every image in the image in the directory will be shrunk and the pixel data and metadata will be saved. Any image that is too small to be shrunk to mosaicTileWidth or imageTileWidth width will be skipped over.  
+Every image in the directory will be shrunk and the pixel data and metadata will be saved. Any image that is too small to be shrunk to mosaicTileWidth or imageTileWidth width will be skipped over.  
   
 #### -d, --directory _directoryname_
 Every image in the directory that is large enough will be processed for use in the mosaic. 1,2, and 4 band images will be converted to 3 band RGB images. This option can be used multiple times to use multiple directories.  
