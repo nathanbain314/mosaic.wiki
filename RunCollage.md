@@ -42,10 +42,13 @@ Sets the angle that the input images will be offset by when building the collage
 Sets the value that images will be scaled by before being used in the collage. The reference image will be the same size no matter what settings are used but the images used in the collage can be shrunk. The default value is 1.0 which means the input images will be the same size, but if this is less than 1.0 then the images will be shrunk to that scale. If a directory of 2448x3264 images are used to build off of a 1280x720 reference image then the resulting collage would be a single image. A scale of 0.005 - 0.02 would probably be best. Also, if the images used in the collage are smaller more images will used and the collage will generally look more like the original image.
 
 #### -t, --trueColor
+![](http://nathanbain.com/wikiImages/trueLincoln.png)
+![](http://nathanbain.com/wikiImages/trueLizard.png)
+
 By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/Color_difference#Euclidean) algorithm to compute the color difference between points. The Euclidean distance is usually better at matching the shapes within the image and is faster, but worse at matching the actual colors in the image, and for some images it may look better to use the [de00](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) algorithm for color difference.
 
 #### -f, --fillPercentage _int_
-![](http://nathanbain.com/wikiImages/fillPercentage.jpg)  
+![](http://nathanbain.com/wikiImages/fillPercentage.png)  
 The program will run until the entire collage is filled with images. This might take a while, especially since the last few spots take longer to fill. A test image to looks at could be generated in less time by having it only generate 30 percent of the collage. 
 
 ## Generating the output
