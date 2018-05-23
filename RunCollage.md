@@ -56,7 +56,8 @@ By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/C
 ![](http://nathanbain.com/wikiImages/fillPercentage.png)  
 The program will run until the entire collage is filled with images. This might take a while, especially since the last few spots take longer to fill. A test image to looks at could be generated in less time by having it only generate 30 percent of the collage. 
 
-#### -s, --skip 
+#### -s, --skip _int_
+By default the best image will be used, which means that only a few images might be used in the collage despite a large pool of images to choose from. This value will force it to skip over an image if it was one of the last number of images used in the collage. 
 
 ## Generating the output
 #### -o, --output _filename_
