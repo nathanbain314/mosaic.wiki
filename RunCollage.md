@@ -33,7 +33,7 @@ This sets the maximum edge length of an image to be used in the collage. If the 
 Recursively search through every subdirectory in the in the directories for input images.
 
 #### --file _filename_
-The processed image information can be saved or loaded from a data file. This allows more collages to be created with the same data without the lengthy task of loading and processing every image. If an existing file is loaded then it will use the same images, imageScale, and renderScale even if new values are set.
+The processed image information can be saved or loaded from a data file. This allows more collages to be created with the same data without the lengthy task of loading and processing every image. If an existing file is loaded then it will not be able to use different -d, --recursive, -i, -r, --min, or --max values.
 
 ## Building the collage
 When building the collage, a random point will be chosen. If this point is not completely opaque, then every input image will be rotated and compared against the reference image, and whichever image and rotation best matches will be used. Subsequent images will be rendered underneath earlier images, and be visible through transparent images.
@@ -57,6 +57,7 @@ By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/C
 The program will run until the entire collage is filled with images. This might take a while, especially since the last few spots take longer to fill. A test image to looks at could be generated in less time by having it only generate 30 percent of the collage. 
 
 #### -s, --skip _int_
+![](http://nathanbain.com/wikiImages/skipCollage.png)  
 By default the best image will be used, which means that only a few images might be used in the collage despite a large pool of images to choose from. This value will force it to skip over an image if it was one of the last number of images used in the collage. 
 
 ## Generating the output
