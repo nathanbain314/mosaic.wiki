@@ -13,6 +13,8 @@ This creates a photomosaic and saves it as either a single image or a zoomable i
 - -m, --mosaicTileWidth : Maximum tile width for generating mosaic
 - -l, --mosaicTileHeight : Maximum tile height for generating mosaic
 - -i, --imageTileWidth : Tile width for generating image
+- -q, --quiet : Limit output
+- --recursive : Recursively search through directories for input images
 - --file : File of image data to save or load
 
 ## Loading reference images
@@ -47,10 +49,13 @@ After being shrunk the image will be cropped to the specified size. There are fo
 #### -f, --flip
 ![](http://nathanbain.com/wikiImages/f0.jpg)
 ![](http://nathanbain.com/wikiImages/f1.jpg)  
-After everything else is done the image can also be flipped horizontally for twice as many images
+After everything else is done the image can also be flipped horizontally for twice as many images.
+
+#### --recursive
+Recursively search through every subdirectory in the in the directories for input images.
 
 #### --file _filename_
-The processed image information can be saved or loaded from a data file. This allows more mosaics to be created without the lengthy task of loading and processing every image. If an existing file is loaded then it will use that data even if a different tile sizes are set.
+The processed image information can be saved or loaded from a data file. This allows subsequent mosaics to be created without the lengthy task of loading and processing every image. If an existing file is loaded then it will not be able to use different -d, --recursive, -c, -s, -f, -m, -l, or -i values,
 
 ## Building the mosaic
 #### -n, --numHorizontal _int_
