@@ -4,13 +4,15 @@ This creates a collage of overlapping, rotated, transparent images
 - -p,  --picture : Image to use as reference for the photomosaic to be based on. 
 - -d,  --directory : Directory of images that will be used in the creation of the photomosaic. Use this option multiple times for multiple directories.
 - -o,  --output : Name of photomosaic to be created. If the name ends in an image format ( e.g., .png, .jpg ) then the mosaic will be saved as a single image. Otherwise the image will be converted into a deep zoom images (.dzi) and an html file with the output name will be generated.
-- -i, --imageScale: Value to scale each input image by when generating the mosaic
-- -r, --renderScale: Value to scale each input image by when rendering the output image
-- -a, --angleOffset: Value to rotate each input angle by for angles between 0 and 360
-- -f, --fillPercentage: Percentage of collage to fill with images
+- -i, --imageScale : Value to scale each input image by when generating the mosaic
+- -r, --renderScale : Value to scale each input image by when rendering the output image
+- -a, --angleOffset : Value to rotate each input angle by for angles between 0 and 360
+- -f, --fillPercentage : Percentage of collage to fill with images
+- -s, --skip : Number of times to skip over an image before using it again
 - -t, --trueColor : Use [de00](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) for color difference
-- --min: Min edge size of image before processing
-- --max: Max edge size of image before processing
+- --min : Min edge size of image before processing
+- --max : Max edge size of image before processing
+- --recursive : Recursively search through directories for input images
 - --file : File of image data to save or load
 
 ## Loading reference images
@@ -26,6 +28,9 @@ This sets the minimum edge length of an image to be used in the collage. If the 
 
 #### --max _int_
 This sets the maximum edge length of an image to be used in the collage. If the width or height of an input image is greater than this value then it will be shrunk to the max size. This can be beneficial to use if large images are cluttering the collage or if the collage is taking too long to generate, since larger images take longer to process. By default there is no maximum size.
+
+#### --recursive
+Recursively search through every subdirectory in the in the directories for input images.
 
 #### --file _filename_
 The processed image information can be saved or loaded from a data file. This allows more collages to be created with the same data without the lengthy task of loading and processing every image. If an existing file is loaded then it will use the same images, imageScale, and renderScale even if new values are set.
@@ -50,6 +55,8 @@ By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/C
 #### -f, --fillPercentage _int_
 ![](http://nathanbain.com/wikiImages/fillPercentage.png)  
 The program will run until the entire collage is filled with images. This might take a while, especially since the last few spots take longer to fill. A test image to looks at could be generated in less time by having it only generate 30 percent of the collage. 
+
+#### -s, --skip 
 
 ## Generating the output
 #### -o, --output _filename_
