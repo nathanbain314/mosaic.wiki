@@ -91,3 +91,7 @@ This can either generate an image file or a high resolution zoomable image. If t
 
 #### -i, --imageTileWidth _int_
 This sets the width of the tile for generating the output image. If numHorizontal is 100 and imageTileWidth is 50, the output image will then be 5000 pixels wide, even if the mosaic tile dimensions are different. If a zoomable image is being generated then this will be ignored. 
+
+## Miscellaneous 
+#### -q, --quiet
+This disables progress bars and some other output.
