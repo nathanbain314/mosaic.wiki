@@ -30,10 +30,10 @@ Every image in the directory will be shrunk and the pixel data and metadata will
 Every image in the directory that is large enough will be processed for use in the mosaic. 1,2, and 4 band images will be converted to 3 band RGB images. This option can be used multiple times to use multiple directories.  
 
 #### -s, --spin
-![](http://nathanbain.com/wikiImages/r0.jpg)
-![](http://nathanbain.com/wikiImages/r1.jpg)
-![](http://nathanbain.com/wikiImages/r2.jpg)
-![](http://nathanbain.com/wikiImages/r3.jpg)  
+![](http://nathanbain.com/wikiImages/RunMosaic/r0.jpg)
+![](http://nathanbain.com/wikiImages/RunMosaic/r1.jpg)
+![](http://nathanbain.com/wikiImages/RunMosaic/r2.jpg)
+![](http://nathanbain.com/wikiImages/RunMosaic/r3.jpg)  
 If the spin setting is set then each input image will be rotated and processed four times.  
   
 #### -c, --cropStyle _int_
@@ -41,10 +41,10 @@ After being shrunk the image will be cropped to the specified size. There are fo
   
 | CropStyle | Description | Cropped Image |
 | --- | --- | --- |
-| 0 | (default) Center: crops the center square of each input image | ![](http://nathanbain.com/wikiImages/0.jpg) |
-| 1 | Entropy: crops a square based on how busy it is | ![](http://nathanbain.com/wikiImages/1.jpg) |
-| 2 | Attention: uses vipsinteresting attention functionality to crop a square likely to draw human attention | ![](http://nathanbain.com/wikiImages/2.jpg) |
-| 3 | All: Crops every possible square from an image. This only crops in relation to the mosaic tile dimensions. If an image is 1000x500 pixels, and the mosaic tiles are 4x4, then the image will be shrunk to 8x4, and 5 crops will be created ( x: 0-3, 1-4, 2-5, 3-6, 4-7 with y: 0-3 ) | ![](http://nathanbain.com/wikiImages/3.jpg) |  
+| 0 | (default) Center: crops the center square of each input image | ![](http://nathanbain.com/wikiImages/RunMosaic/c0.jpg) |
+| 1 | Entropy: crops a square based on how busy it is | ![](http://nathanbain.com/wikiImages/RunMosaic/c1.jpg) |
+| 2 | Attention: uses vipsinteresting attention functionality to crop a square likely to draw human attention | ![](http://nathanbain.com/wikiImages/RunMosaic/c2.jpg) |
+| 3 | All: Crops every possible square from an image. This only crops in relation to the mosaic tile dimensions. If an image is 1000x500 pixels, and the mosaic tiles are 4x4, then the image will be shrunk to 8x4, and 5 crops will be created ( x: 0-3, 1-4, 2-5, 3-6, 4-7 with y: 0-3 ) | ![](http://nathanbain.com/wikiImages/RunMosaic/c3.jpg) |  
 
 #### -f, --flip
 ![](http://nathanbain.com/wikiImages/f0.jpg)
@@ -59,29 +59,29 @@ The processed image information can be saved or loaded from a data file. This al
 
 ## Building the mosaic
 #### -n, --numHorizontal _int_
-![](http://nathanbain.com/wikiImages/numTiles.png?)  
+![](http://nathanbain.com/wikiImages/RunMosaic/numTiles.png?)  
 
 This sets the number of tiles spanning horizontally across the image. The number of tiles vertically will be set proportional to the dimensions of the reference image. Usually, the more tiles across the better the image will look, but the output might look more impressive with fewer tiles.  
 
 #### -m, --mosaicTileWidth _int_ and -l, --mosaicTileHeight _int_
 | mosaicTileWidth = 1 | mosaicTileWidth = 8 |   
 | --- | --- |
-| ![](http://nathanbain.com/wikiImages/tile2.png) | ![](http://nathanbain.com/wikiImages/tile1.png) |
-| ![](http://nathanbain.com/wikiImages/circle1.png) | ![](http://nathanbain.com/wikiImages/circle2.png) |  
+| ![](http://nathanbain.com/wikiImages/RunMosaic/tile2.png) | ![](http://nathanbain.com/wikiImages/RunMosaic/tile1.png) |
+| ![](http://nathanbain.com/wikiImages/RunMosaic/circle1.png) | ![](http://nathanbain.com/wikiImages/RunMosaic/circle2.png) |  
 
 mosaicTileWidth will default to width/numHorizontal and mosaicTileHeight will default to mosaicTileWidth, so the default tile shape will be a square. A larger tile will better match the smaller nuances of the reference image, but a smaller tile will better match the average color of the image. Different sets of input images will work better with different tile sizes. Square tiles work well for most images, but non-square tiles can be preferable too. A directory of 1080p frames ripped from a video might be better with mosaicTileWidth=16 and mosaicTileHeight=9 for the 16:9 ratio, while a directory of portraits might look better with a 2:3 ratio.
 
 #### -t, --trueColor
 | Euclidean | de00 |   
 | --- | --- |
-| ![](http://nathanbain.com/wikiImages/tile1.png) | ![](http://nathanbain.com/wikiImages/trueColor.png) | 
+| ![](http://nathanbain.com/wikiImages/RunMosaic/tile1.png) | ![](http://nathanbain.com/wikiImages/RunMosaic/trueColor.png) | 
  
 By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/Color_difference#Euclidean) algorithm to compute the color difference between points. This is fast both because of the computationally simple algorithm and because it can make use of [nanoflann](https://jlblancoc.github.io/nanoflann/) for a fast kdtree. The Euclidean distance is usually better at matching the shapes within the tile, but worse at matching the actual colors in the tiles, and for some images it would look better to use the [de00](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) algorithm for color difference.
 
 #### -r, --repeat _int_
 | repeat = 0 | repeat = 4 | repeat = 16 |  
 | --- | --- | --- |
-| ![](http://nathanbain.com/wikiImages/repeat1.png) | ![](http://nathanbain.com/wikiImages/repeat2.png) | ![](http://nathanbain.com/wikiImages/repeat3.png) | 
+| ![](http://nathanbain.com/wikiImages/RunMosaic/repeat1.png) | ![](http://nathanbain.com/wikiImages/RunMosaic/repeat2.png) | ![](http://nathanbain.com/wikiImages/RunMosaic/repeat3.png) | 
  
 This defines the closest distance to repeat an input image in the mosaic. With the default value of 0, the program will use the best image for each tile repeating as often as it needs to. Setting higher value will force it to use a more diverse set of images and will stop it from having a large block of the same image. It won't be using the best possible tile though, so the output won't match the reference as well as a low repeat value. Using this also takes more time to generate the mosaic.
 
