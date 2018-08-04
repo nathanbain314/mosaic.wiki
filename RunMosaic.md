@@ -81,7 +81,7 @@ By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/C
 #### -r, --repeat _int_
 | repeat = 0 | repeat = 4 | repeat = 16 |  
 | --- | --- | --- |
-| ![](http://nathanbain.com/wikiImages/RunMosaic/repeat1.png?) | ![](http://nathanbain.com/wikiImages/RunMosaic/repeat2.png?) | ![](http://nathanbain.com/wikiImages/RunMosaic/repeat3.png?) | 
+| ![](http://nathanbain.com/wikiImages/RunMosaic/repeat1.png?) | ![](http://nathanbain.com/wikiImages/RunMosaic/repeat2.png?) | ![](http://nathanbain.com/wikiImages/RunMosaic/repeat3.png) | 
  
 This defines the closest distance to repeat an input image in the mosaic. With the default value of 0, the program will use the best image for each tile repeating as often as it needs to. Setting higher value will force it to use a more diverse set of images and will stop it from having a large block of the same image. It won't be using the best possible tile though, so the output won't match the reference as well as a low repeat value. Using this also takes more time to generate the mosaic.
 
