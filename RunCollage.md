@@ -39,25 +39,25 @@ The processed image information can be saved or loaded from a data file. This al
 When building the collage, a random point will be chosen. If this point is not completely opaque, then every input image will be rotated and compared against the reference image, and whichever image and rotation best matches will be used. Subsequent images will be rendered underneath earlier images, and be visible through transparent images.
 
 #### -a, --angleOffset _int_
-![](http://nathanbain.com/wikiImages/angleOffset.png)  
+![](http://nathanbain.com/wikiImages/RunCollage/angleOffset.png)  
 Sets the angle that the input images will be offset by when building the collage. Each image will be rotated by this value until the rotation becomes greater than or equal to 360. This value defaults to 90, so the image will be rotated 0, 90, 180, and 270 degrees before being considered for the collage. If this value is lower the collage will look better but also take longer to generate.
 
 #### -i, --imageScale _double_
-![](http://nathanbain.com/wikiImages/imageScale.png)  
+![](http://nathanbain.com/wikiImages/RunCollage/imageScale.png)  
 Sets the value that images will be scaled by before being used in the collage. The reference image will be the same size no matter what settings are used but the images used in the collage can be shrunk. The default value is 1.0 which means the input images will be the same size, but if this is less than 1.0 then the images will be shrunk to that scale. If a directory of 2448x3264 images are used to build off of a 1280x720 reference image then the resulting collage would be a single image. A scale of 0.005 - 0.02 would probably be best. Also, if the images used in the collage are smaller more images will used and the collage will generally look more like the original image.
 
 #### -t, --trueColor
-![](http://nathanbain.com/wikiImages/trueLincoln.png)
-![](http://nathanbain.com/wikiImages/trueLizard.png)
+![](http://nathanbain.com/wikiImages/RunCollage/trueLincoln.png)
+![](http://nathanbain.com/wikiImages/RunCollage/trueLizard.png)
 
 By default the program uses the [sum of squares](https://en.wikipedia.org/wiki/Color_difference#Euclidean) algorithm to compute the color difference between points. The Euclidean distance is usually better at matching the shapes within the image and is faster, but worse at matching the actual colors in the image, and for some images it may look better to use the [de00](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000) algorithm for color difference.
 
 #### -f, --fillPercentage _int_
-![](http://nathanbain.com/wikiImages/fillPercentage.png)  
+![](http://nathanbain.com/wikiImages/RunCollage/fillPercentage.png)  
 The program will run until the entire collage is filled with images. This might take a while, especially since the last few spots take longer to fill. A test image to looks at could be generated in less time by having it only generate 30 percent of the collage. 
 
 #### -s, --skip _int_
-![](http://nathanbain.com/wikiImages/skipCollage.png)  
+![](http://nathanbain.com/wikiImages/RunCollage/skipCollage.png)  
 By default the best image will be used, which means that only a few images might be used in the collage despite a large pool of images to choose from. This value will force it to skip over an image if it was one of the last number of images used in the collage. 
 
 ## Generating the output
