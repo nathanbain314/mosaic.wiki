@@ -1,4 +1,4 @@
-# RunMosaic
+# RunTessellate
 This creates a photomosaic tiled as a tessellation and saves it as either a single image or a zoomable image.
 ## options
 - -p,  --picture : Image to use as reference for the photomosaic to be based on. A directory can also be used, in which case every image in that directory will be turned into a mosaic and saved in the output directory.
