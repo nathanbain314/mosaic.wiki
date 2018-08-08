@@ -13,7 +13,7 @@ This creates a photomosaic tiled as a tessellation and saves it as either a sing
 - -m, --mosaicTileWidth : Maximum tile width for generating mosaic
 - -l, --mosaicTileHeight : Maximum tile height for generating mosaic
 - -i, --imageTileWidth : Tile width for generating image
---type : Tessellation file to use
+- --type : Tessellation file to use
 - -q, --quiet : Limit output
 - --recursive : Recursively search through directories for input images
 - --file : File of image data to save or load
