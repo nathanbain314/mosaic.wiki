@@ -5,7 +5,7 @@ A tessellation file is divided into three different parts:
 * Shape placement
 
 ## Defining Dimensions
-The file has to begin with `dimensions:` followed by multiple lines with two numbers seperated by a space. The two numbers should define the width and height of the shape relative the tileWidth and tileHeight. Every unique shape must have their dimension defined, so a tessellation made of squares and equilateral triangles pointing up and down would begin with
+The file has to begin with `dimensions:` followed by multiple lines with two numbers seperated by a space. The two numbers should define the width and height of the shape relative to the tileWidth and tileHeight. Every unique shape must have their dimension defined, so a tessellation made of squares and equilateral triangles pointing up and down would begin with
 ```
 dimensions:  
 1.00000000 1.00000000  
