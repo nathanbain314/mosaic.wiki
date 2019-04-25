@@ -15,9 +15,9 @@ You may need to add the vips shared directory path to the LD_LIBRARY_PATH variab
 Vipsthumbnail must also be installed, so on Ubuntu it might be necessary to install from source instead of from apt-get.
 
 ## Windows
-Install [mingw-6w4](http://mingw-w64.org/doku.php/download/mingw-builds). At the screen with the various options for installing, choose **x86_64** as the architecture.  
+Install [mingw-w64](http://mingw-w64.org/doku.php/download/mingw-builds). At the screen with the various options for installing, choose **x86_64** as the architecture.  
 Install [cmake](https://cmake.org/download/) , and at the screen where it gives choices adding it to the path, make sure to add it to the system path.  
-Download the libvips w64 binaries from the vips [download page](https://github.com/jcupitt/libvips/releases) and extract it.
+Download the libvips w64 binaries from the vips [download page](https://github.com/libvips/libvips/releases) and extract it.
 Open up a MinGW-W64 terminal.   
 Set an environment variable named **VIPS_INCLUDE** to be the location of the libvips folder and add the binary folder to the system path.  
 ```
